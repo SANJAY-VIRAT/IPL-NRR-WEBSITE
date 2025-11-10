@@ -1,0 +1,140 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0077ff, #00c6ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #fff;
+    overflow: hidden;
+  }
+  
+  .main-container {
+    background: #fff;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+    width: 90%;
+    max-width: 1000px;
+    text-align: center;
+    color: #333;
+    animation: fadeIn 1s ease-out;
+  }
+  
+  h1 {
+    margin-bottom: 30px;
+    font-size: 32px;
+    color: #1a1a1a;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  .teams-container {
+    display: flex;
+    gap: 30px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    animation: scaleUp 1s ease-out;
+  }
+  
+  .team-card {
+    flex: 1;
+    background-color: #f1f9ff;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    min-width: 280px;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    background: linear-gradient(145deg, #ffffff, #f0f9ff);
+  }
+  
+  .team-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 30px rgba(0, 0, 0, 0.15);
+  }
+  
+  .team-card h2 {
+    margin-bottom: 15px;
+    color: #0077ff;
+    font-size: 20px;
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.1);
+  }
+  
+  input {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: border 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  input:focus {
+    outline: none;
+    border: 1px solid #0077ff;
+    box-shadow: 0 0 8px rgba(0, 119, 255, 0.5);
+  }
+  
+  button {
+    margin-top: 25px;
+    padding: 14px 25px;
+    font-size: 16px;
+    border: none;
+    background-color: #0077ff;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
+  }
+  
+  button:hover {
+    background-color: #005fcc;
+    transform: scale(1.05);
+  }
+  
+  /* Decorative Result Box */
+  #output {
+    margin-top: 30px;
+    background: linear-gradient(135deg, #f1f9ff, #d0e9ff);
+    border-radius: 12px;
+    padding: 20px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #333;
+    text-align: left;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    animation: slideIn 1s ease-out;
+    border-left: 8px solid #0077ff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  #output p {
+    margin: 10px 0;
+  }
+  
+  #output:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+  }
+  
+  @keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  
+  @keyframes scaleUp {
+    0% { transform: scale(0.95); }
+    100% { transform: scale(1); }
+  }
+  
+  @keyframes slideIn {
+    0% { transform: translateY(50px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }

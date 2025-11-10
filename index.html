@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IPL NRR CALCULATOR</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="main-container">
+    <h1>MATCH RESULT AND NRR CALCULATOR</h1>
+
+    <div class="teams-container">
+      <div class="team-card">
+        <h2>TEAM 1</h2>
+        <input type="number" id="score1" placeholder="Total Score">
+        <input type="number" id="wickets1" placeholder="Wickets Lost">
+        <input type="number" id="allotted1" placeholder="Overs Alloted">
+        <input type="text" id="played1" placeholder="Overs Played">
+      </div>
+
+      <div class="team-card">
+        <h2>TEAM 2</h2>
+        <input type="number" id="score2" placeholder="Total Score">
+        <input type="number" id="wickets2" placeholder="Wickets Lost">
+        <input type="number" id="allotted2" placeholder="Overs Alloted">
+        <input type="text" id="played2" placeholder="Overs Played">
+      </div>
+    </div>
+
+    <button onclick="calculateNRR()">NRR</button>
+
+    <div id="output"></div>
+  </div>
+
+  <script>
+    function calculateNRR() {
+      const data = {
+        score1: document.getElementById('score1').value,
+        wickets1: document.getElementById('wickets1').value,
+        allotted1: document.getElementById('allotted1').value,
+        played1: document.getElementById('played1').value,
+        score2: document.getElementById('score2').value,
+        wickets2: document.getElementById('wickets2').value,
+        allotted2: document.getElementById('allotted2').value,
+        played2: document.getElementById('played2').value
+      };
+
+      fetch('http://127.0.0.1:5000/calculate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      })
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('output').innerHTML = `<p><strong>Match Result:</strong> ${data.result}</p>`;
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        document.getElementById('output').innerHTML = "<p>Something went wrong! Please try again.</p>";
+      });
+    }
+  </script>
+</body>
+</html>
